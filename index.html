@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AR Christmas Display</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+      html,body{margin:0;height:100%;background:#0a0f1b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+      #tapPrompt{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,15,27,.9);z-index:10}
+      #tapPrompt button{font-size:1.1rem;padding:.8rem 1.2rem;border-radius:999px;border:0}
+      #cta{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#111;padding:.6rem 1rem;border-radius:999px;font-weight:600}
+    </style>
+  </head>
+  <body>
+    <div id="tapPrompt">
+      <div>
+        <h2 style="text-align:center;margin:0 0 12px">Tap to start sound & enter AR</h2>
+        <div style="text-align:center"><button id="startBtn">Start</button></div>
+      </div>
+    </div>
+
+    <model-viewer id="mv"
+      src="christmas_ar_display.glb"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      camera-controls
+      auto-rotate
+      rotation-per-second="10deg"
+      exposure="0.9"
+      shadow-intensity="1"
+      environment-image="legacy"
+      style="width:100%;height:100%;"
+      >
+      <div id="cta" slot="ar-button">View in your space</div>
+    </model-viewer>
+
+    <audio id="music" src="ambient_christmas_music_placeholder.mp3" loop></audio>
+    <script>
+      const btn = document.getElementById('startBtn');
+      const prompt = document.getElementById('tapPrompt');
+      const music = document.getElementById('music');
+      btn.addEventListener('click', async ()=>{
+        try{ 
+          await music.play();
+        }catch(e){ console.warn('Autoplay prevented:', e); }
+        prompt.style.display='none';
+        document.getElementById('mv').enterAR && document.getElementById('mv').activateAR && document.getElementById('mv').activateAR();
+      });
+    </script>
+  </body>
+</html>
